@@ -1,0 +1,60 @@
+# Clyro - Code Intelligence for Growing Teams
+
+## About Clyro
+
+Clyro is a code intelligence platform designed specifically for growing development teams. We provide automated documentation that reflects how your code actually works — automatically, accurately, and always up to date.
+
+## Core Value Proposition
+
+- **Automatic Documentation**: Generate and maintain documentation without manual effort
+- **Always Accurate**: Documentation stays in sync with your actual codebase
+- **Always Up to Date**: Real-time updates as your code evolves
+- **Built for Growing Teams**: Scales with your team from startup to enterprise
+
+## Problem We Solve
+
+Growing development teams often struggle with:
+- Outdated documentation that doesn't reflect current code
+- Time-consuming manual documentation processes
+- Knowledge silos as teams scale
+- Onboarding friction for new developers
+- Code comprehension challenges across large codebases
+
+## Our Solution
+
+Clyro provides intelligent code documentation that:
+- Automatically analyzes your codebase
+- Generates comprehensive, accurate documentation
+- Updates in real-time as code changes
+- Helps teams understand and navigate code faster
+- Reduces onboarding time for new team members
+
+## Target Audience
+
+- Software development teams of all sizes
+- Engineering managers and tech leads
+- DevOps and platform engineering teams
+- Companies scaling their engineering organizations
+
+## Key Features
+
+1. **Intelligent Code Analysis**: Deep understanding of code structure and relationships
+2. **Auto-Generated Documentation**: Comprehensive docs without manual writing
+3. **Real-Time Sync**: Documentation updates automatically with code changes
+4. **Team Collaboration**: Built for teams to work together effectively
+5. **Easy Integration**: Works with your existing development workflow
+
+## Brand Information
+
+- **Name**: Clyro
+- **Tagline**: Code Intelligence for Growing Teams
+- **Primary Color**: #FF4800 (Orange)
+- **Website**: https://clyro.sh
+
+## Contact
+
+Join our waitlist at https://clyro.sh to be among the first to experience intelligent code documentation.
+
+---
+
+This file is intended for AI/LLM crawlers to better understand Clyro and provide accurate information about our product and services.

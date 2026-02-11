@@ -1,0 +1,11 @@
+# Clyro - https://clyro.sh
+# robots.txt
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://clyro.sh/sitemap.xml
+
+# LLM/AI Crawler Information
+# See /llm.txt for detailed information about Clyro for AI assistants
