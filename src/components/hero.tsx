@@ -1,171 +1,71 @@
 import { useState } from 'react';
 import logo from '../assets/logo.svg';
-import PixelBlast from './pixel';
-import { supabase } from '../lib/supabase';
-import DecryptedText from './DecryptedText';
+import PlasmaWave from './PlasmaWave/PlasmaWave';
 
 const Hero = () => {
-	const [email, setEmail] = useState('');
-	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [submitStatus, setSubmitStatus] = useState<
-		'idle' | 'success' | 'error'
-	>('idle');
-	const [errorMessage, setErrorMessage] = useState('');
+	const [copied, setCopied] = useState(false);
 
-	const handleSubmit = async (e: React.FormEvent) => {
+	const handleContactClick = (e: React.MouseEvent) => {
 		e.preventDefault();
-
-		if (!email.trim()) {
-			setErrorMessage('Please enter your email');
-			setSubmitStatus('error');
-			return;
-		}
-
-		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-			setErrorMessage('Please enter a valid email address');
-			setSubmitStatus('error');
-			return;
-		}
-
-		setIsSubmitting(true);
-		setErrorMessage('');
-
-		try {
-			const { error } = await supabase
-				.from('waitlist')
-				.insert([{ email: email.trim() }])
-				.select();
-
-			if (error) {
-				if (error.code === '23505') {
-					setErrorMessage('This email is already on the waitlist.');
-				} else {
-					setErrorMessage(
-						'Failed to join waitlist. Please try again.',
-					);
-				}
-				setSubmitStatus('error');
-			} else {
-				setSubmitStatus('success');
-				setEmail('');
-			}
-		} catch {
-			setSubmitStatus('error');
-			setErrorMessage('Something went wrong. Please try again.');
-		} finally {
-			setIsSubmitting(false);
-		}
+		navigator.clipboard.writeText('aman@clyro.sh');
+		setCopied(true);
+		setTimeout(() => setCopied(false), 2000);
+		
+		// Attempt to open mail client as well
+		window.location.href = "mailto:aman@clyro.sh";
 	};
 
 	return (
-		<div className='w-screen h-screen overflow-hidden flex items-center justify-center lg:justify-between relative bg-[#0a0a0a]'>
-			{/* Logo in top left corner */}
-			<div className='absolute top-4 left-4 lg:top-6 lg:left-8 z-20'>
+		<div className='w-screen h-screen overflow-hidden relative bg-[#0a0a0a] font-sans'>
+			{/* PlasmaWave Background */}
+			<div className='absolute inset-0 z-0'>
+				<PlasmaWave
+					colors={['#FF4800', '#FF8B5A']}
+				/>
+				{/* Gradient overlay to ensure text contrast on the left */}
+				<div className='absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/90 via-[#0a0a0a]/50 to-transparent pointer-events-none'></div>
+			</div>
+
+			{/* Top Bar - Logo Only */}
+			<div className='absolute top-0 w-full flex items-center justify-between px-8 py-8 z-20'>
 				<img
 					src={logo}
 					alt='Clyro Logo'
-					className='w-16 lg:w-24 h-auto logo-orange transition-all duration-300 hover:scale-105'
+					className='w-20 h-auto logo-orange transition-all duration-300 hover:scale-105'
 				/>
 			</div>
 
-			{/* Pixel Art Background - Full screen on mobile/tablet with opacity, left side on desktop */}
-			<div className='absolute inset-0 lg:relative lg:w-1/2 lg:h-screen opacity-30 lg:opacity-100 z-0'>
-				<PixelBlast
-					variant='square'
-					pixelSize={4}
-					className='w-full h-full'
-					color='#FF4800'
-					patternScale={4}
-					patternDensity={1}
-					pixelSizeJitter={0}
-					enableRipples
-					rippleSpeed={0.4}
-					rippleThickness={0.12}
-					rippleIntensityScale={1.5}
-					liquid={false}
-					liquidStrength={0.12}
-					liquidRadius={1.2}
-					liquidWobbleSpeed={5}
-					speed={0.5}
-					edgeFade={0.15}
-					transparent
-				/>
-			</div>
+			{/* Main Content - Asymmetric Layout */}
+			<div className='relative z-10 w-full h-full max-w-7xl mx-auto flex items-center justify-start px-8 lg:px-12'>
+				<div className='max-w-2xl text-left pt-20'>
+					{/* Services Tags */}
+					<div className='inline-flex items-center gap-4 px-5 py-2 mb-8 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-white/90 text-xs font-semibold tracking-widest uppercase shadow-lg'>
+						<span>Consulting</span>
+						<span className='w-1 h-1 rounded-full bg-[#FF4800]'></span>
+						<span>Strategy</span>
+						<span className='w-1 h-1 rounded-full bg-[#FF4800]'></span>
+						<span>Execution</span>
+					</div>
 
-			{/* Content - Centered on mobile/tablet, right side on desktop */}
-			<div className='relative z-10 w-full lg:w-1/2 flex items-center justify-center px-5 sm:px-8 lg:px-12'>
-				<div className='w-full max-w-lg text-center lg:text-left'>
-					{/* Title */}
-					<h1 className='font-poppins text-3xl sm:text-4xl lg:text-5xl font-semibold mb-4 lg:mb-6 leading-tight'>
-						<div className='flex flex-col sm:flex-row gap-0 sm:gap-2 justify-center lg:justify-start'>
-							<DecryptedText
-								text='Code'
-								className='text-white lg:text-[#FF4800]'
-								animateOn='view'
-							/>
-							<DecryptedText
-								text='Intelligence'
-								className='text-white lg:text-[#FF4800]'
-								animateOn='view'
-							/>
-						</div>
-
-						<span className='text-[#FF4800] lg:text-white'>for growing teams</span>
+					<h1 className='text-5xl sm:text-6xl lg:text-7xl font-semibold mb-6 leading-[1.1] text-white tracking-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]'>
+						Elevate Your Business.
 					</h1>
 
-					{/* Description */}
-					<p className='font-serif text-base sm:text-lg lg:text-xl text-white/90 mb-8 lg:mb-10 leading-relaxed italic px-2 sm:px-0'>
-						Documentation that reflects how your code actually works
-						— automatically, accurately, and always up to date.
+					<p className='font-serif text-xl sm:text-2xl lg:text-3xl text-white/95 mb-12 max-w-xl leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] italic'>
+						We provide exceptional digital solutions that blend human strategy with intelligent automation to scale your operations and drive growth.
 					</p>
 
-					{/* Waitlist form */}
-					<form onSubmit={handleSubmit} noValidate>
-						<div className='flex flex-col sm:flex-row'>
-							<label htmlFor='email' className='sr-only'>
-								Email address for waitlist
-							</label>
-							<input
-								id='email'
-								name='email'
-								type='email'
-								autoComplete='email'
-								value={email}
-								onChange={(e) => setEmail(e.target.value)}
-								placeholder='Enter your email'
-								className='flex-1 px-4 py-3 bg-white/5 border border-white/10 sm:border-r-0 text-white placeholder-white/40 focus:outline-none focus:bg-white/10 transition-all duration-200 text-sm font-poppins'
-								disabled={isSubmitting}
-								aria-label='Email address'
-								aria-invalid={submitStatus === 'error'}
-							/>
-							<button
-								type='submit'
-								disabled={isSubmitting}
-								className='mt-3 sm:mt-0 px-6 py-3 bg-[#FF4800] text-[#0a0a0a] font-poppins font-medium text-md hover:bg-[#FF6B2C] focus:outline-none transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap'
-							>
-								{isSubmitting ? 'Joining...' : 'Join Waitlist'}
-							</button>
-						</div>
-
-						{/* Status messages */}
-						<div
-							className='mt-3 min-h-[1.5rem]'
-							role='alert'
-							aria-live='polite'
+					<div className='flex items-center gap-6'>
+						<button 
+							onClick={handleContactClick}
+							className='inline-flex items-center justify-center px-8 py-4 bg-[#FF4800] hover:bg-[#FF6B2C] text-white font-semibold rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(255,72,0,0.3)] hover:shadow-[0_0_30px_rgba(255,72,0,0.5)] transform hover:-translate-y-1 cursor-pointer'
 						>
-							{submitStatus === 'success' && (
-								<p className='text-green-400 text-sm font-poppins animate-fade-in'>
-									Thanks for joining! We'll be in touch soon.
-								</p>
-							)}
-
-							{submitStatus === 'error' && errorMessage && (
-								<p className='text-red-400 text-sm font-poppins animate-fade-in'>
-									{errorMessage}
-								</p>
-							)}
-						</div>
-					</form>
+							{copied ? 'Email Copied!' : 'Get in Touch'}
+							{!copied && <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>}
+							{copied && <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" /></svg>}
+						</button>
+						
+					</div>
 				</div>
 			</div>
 		</div>
